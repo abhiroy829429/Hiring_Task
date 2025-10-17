@@ -7,14 +7,14 @@ import StockHeader from "@/components/stock-header";
 
 export default function Home() {
   return (
-    <div className="min-h-screen p-6 sm:p-10 font-sans">
-      <div className="container-wide mx-auto flex flex-col gap-6">
+    <div className="min-h-screen p-4 sm:p-6 md:p-10 font-sans">
+      <div className="container-wide mx-auto flex flex-col gap-4 md:gap-6">
         <header className="flex items-center justify-between">
           <h1 className="text-xl font-semibold tracking-tight">Prysm Dashboard</h1>
         </header>
 
         {/* Top header row */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <section className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
           <div className="lg:col-span-2"><StockHeader /></div>
           <div className="lg:col-span-1"><PortfolioActions /></div>
         </section>
@@ -23,7 +23,7 @@ export default function Home() {
         <QuickMetricsRow />
 
         {/* Chart and right score panels */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <section className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
           <div className="lg:col-span-2"><PriceChart /></div>
           <div className="lg:col-span-1 flex flex-col gap-6">
             <ScorePanels />

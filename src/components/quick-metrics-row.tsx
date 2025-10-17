@@ -13,7 +13,7 @@ export default function QuickMetricsRow() {
     return String(v);
   };
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 md:gap-6">
       <Metrics />
       <Card className="lg:col-span-3">
         <CardHeader className="pb-2">

@@ -115,7 +115,7 @@ export function PriceChart({ defaultSymbol = "AAPL" }: Props) {
           </Select>
         </div>
       </CardHeader>
-      <CardContent className="h-[360px]">
+      <CardContent className="h-[300px] sm:h-[340px] md:h-[360px]">
         <div className="mb-2 flex items-center justify-between text-xs">
           <div className="chip">+15.41%</div>
           <div className="flex gap-1">
@@ -138,8 +138,8 @@ export function PriceChart({ defaultSymbol = "AAPL" }: Props) {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--chart-4))" />
-              <XAxis dataKey="t" tick={{ fontSize: 12 }} />
-              <YAxis tick={{ fontSize: 12 }} domain={["dataMin", "dataMax"]} />
+              <XAxis dataKey="t" tick={{ fontSize: 10 }} height={28} />
+              <YAxis tick={{ fontSize: 10 }} width={40} domain={["dataMin", "dataMax"]} />
               <Tooltip
                 formatter={(v: number) => v.toFixed(2)}
                 contentStyle={{ borderRadius: 8, borderColor: 'hsl(var(--border))' }}

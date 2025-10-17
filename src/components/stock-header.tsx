@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Image from "next/image";
 
 export default function StockHeader() {
   return (
@@ -7,7 +8,7 @@ export default function StockHeader() {
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="size-10 rounded-md bg-secondary" />
+            <Image src="/logo.png" alt="Company logo" width={40} height={40} className="rounded-md object-contain" />
             <div>
               <CardTitle className="text-base">Adani Power Limited</CardTitle>
               <div className="text-xs text-muted-foreground">ADANIPOWER</div>
