@@ -1,0 +1,12 @@
+[
+  { "id": "market_cap", "name": "Market Cap", "value": 150000000000 },
+  { "id": "pe_ratio", "name": "P/E Ratio (TTM)", "value": 12.5 },
+  { "id": "pb_ratio", "name": "P/B Ratio", "value": 1.8 },
+  { "id": "eps", "name": "EPS", "value": 26.4 },
+  { "id": "dividend_yield", "name": "Dividend Yield %", "value": 0.8 },
+  { "id": "roe", "name": "ROE %", "value": 14.5 },
+  { "id": "debt_to_equity", "name": "Debt/Equity", "value": 1.2 },
+  { "id": "rsi", "name": "RSI (14d)", "value": 55.0 }
+]
+
+

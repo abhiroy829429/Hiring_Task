@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Prysm Frontend Task – Mini Dashboard
 
-## Getting Started
+Tech stack
+- Next.js (App Router), TypeScript
+- Tailwind CSS (v4) + shadcn/ui components
+- Recharts for charting
+- Zustand for light state where needed
 
-First, run the development server:
+Setup
+1) Install deps
+```bash
+npm i
+```
+2) Environment (optional for live data)
+Create `.env.local` in project root:
+```
+NEXT_PUBLIC_FMP_API_KEY=your_fmp_key
+```
+Without a key, the chart shows a safe local demo series when the API returns 401/403.
 
+3) Run
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Open http://localhost:3000
+
+Production
+```bash
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Features
+- Intraday price chart (AAPL, 1min) using the Financial Modeling Prep endpoint. Interval selector and SMA overlays, polished tooltip, active points, and soft grid.
+- Key Metrics card (center) with 8 defaults derived from the provided ADANIPOWER data.
+- Custom Metrics (left) for user-defined metrics; persists to localStorage. Left card is empty on load and only shows user-added items.
+- Header panel (identity, badges, 52W band, About), right-side portfolio/CTAs, and insights/score panels.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Design choices
+- Theme colors use CSS variables (see `src/app/globals.css`) aligned to the reference: green line with light gradient fill, blue-tinted accents, soft grid.
+- Responsiveness via simple CSS grid; important blocks map to the wireframe: header row, quick metrics row, chart + right rail, details.
+- API wrapper (`src/lib/api.ts`) returns real FMP data when available; otherwise generates a chronological demo series for a reliable UX.
+- Metrics defaults live in `src/lib/default-metrics.json` so non-devs can tweak values quickly.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Repo structure
+- `src/app/page.tsx` – page composition
+- `src/components/*` – UI sections (chart, metrics, header, right rail)
+- `src/lib/api.ts` – FMP intraday fetcher + demo fallback
+- `src/lib/default-metrics.json` – 8 default metrics
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Notes
+- Only AAPL is enabled for the free intraday tier.
+- If you previously saved defaults in localStorage, we auto-migrate to keep the left card custom-only.
